@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard | Quiz Mania</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ==== BACKGROUND AND CONTAINER ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .floating {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .floating:nth-child(1) {
+      top: 10%;
+      left: 15%;
+      animation-delay: 0s;
+    }
+    .floating:nth-child(2) {
+      bottom: 10%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    .leaderboard-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2em;
+      letter-spacing: 1px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: rgba(255,255,255,0.2);
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+    }
+
+    li:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.4);
+    }
+
+    .rank {
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .gold { color: #FFD700; font-weight: bold; }
+    .silver { color: #C0C0C0; font-weight: bold; }
+    .bronze { color: #CD7F32; font-weight: bold; }
+
+    .btn-home {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #43cea2, #185a9d);
+      border-radius: 25px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-home:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #43cea2;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8em;
+      margin-top: 15px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating"></div>
+  <div class="floating"></div>
+
+  <div class="leaderboard-container">
+    <h1>🏆 Leaderboard</h1>
+    <ul id="leaderboard">
+      <li><span class="rank gold">1</span> Alex Johnson <span>980 pts</span></li>
+      <li><span class="rank silver">2</span> Priya Sharma <span>910 pts</span></li>
+      <li><span class="rank bronze">3</span> David Lee <span>850 pts</span></li>
+      <li><span class="rank">4</span> Ananya Patel <span>780 pts</span></li>
+      <li><span class="rank">5</span> John Doe <span>730 pts</span></li>
+    </ul>
+    <a href="index.html" class="btn-home">← Back to Home</a>
+    <footer>© 2025 Quiz Mania | Play. Learn. Win.</footer>
+  </div>
+
+  <script>
+    // Smooth item reveal
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll("li");
+      items.forEach((item, index) => {
+        item.style.opacity = 0;
+        setTimeout(() => {
+          item.style.transition = "opacity 0.5s ease";
+          item.style.opacity = 1;
+        }, index * 200);
+      });
+    });
+  </script>
+</body>
+</html>

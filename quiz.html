@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Mania | Play Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px 40px;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .leave-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .leave-btn:hover {
+      background: #ff4040;
+      transform: scale(1.05);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    #timer {
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .question {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .options {
+      list-style: none;
+      padding: 0;
+    }
+
+    .options li {
+      background: rgba(255, 255, 255, 0.2);
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .options li:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: white;
+      color: #7b2ff7;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff66cc;
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <header class="quiz-header">
+      <h2>🧠 Quiz Mania</h2>
+      <button id="leaveQuizBtn" class="leave-btn">🚪 Leave Quiz</button>
+    </header>
+
+    <p id="timer">Time Left: <span id="time">300</span>s</p>
+    <h3 class="question" id="question">Loading question...</h3>
+    <ul class="options" id="options"></ul>
+
+    <div class="btns">
+      <button class="btn" id="prevBtn">⬅️ Previous</button>
+      <button class="btn" id="nextBtn">Next ➡️</button>
+      <button class="btn" id="submitBtn">✅ Submit</button>
+    </div>
+  </div>
+
+  <script>
+    // 🧠 Quiz Data
+    const quizData = [
+      { q: "What does HTML stand for?", options: ["HyperText Markup Language", "HighText Machine Language", "HyperTransfer Markup Language", "Home Tool Markup Language"], ans: 0 },
+      { q: "Which tag is used for inserting the largest heading in HTML?", options: ["<h6>", "<heading>", "<h1>", "<head>"], ans: 2 },
+      { q: "Which CSS property changes text color?", options: ["font-color", "color", "text-color", "background-color"], ans: 1 },
+      { q: "Which company developed JavaScript?", options: ["Mozilla", "Netscape", "Microsoft", "Sun Microsystems"], ans: 1 },
+      { q: "What does CSS stand for?", options: ["Cascading Style Sheets", "Colorful Style Sheets", "Computer Style Sheets", "Creative Style Sheets"], ans: 0 },
+      { q: "Which symbol is used for comments in JavaScript?", options: ["//", "/* */", "#", "<!-- -->"], ans: 0 },
+      { q: "Which HTML tag is used to link external CSS?", options: ["<link>", "<style>", "<script>", "<css>"], ans: 0 },
+      { q: "Which method is used to display data in the console in JavaScript?", options: ["console.show()", "log.console()", "console.log()", "console.display()"], ans: 2 },
+      { q: "What is the correct file extension for JavaScript files?", options: [".js", ".java", ".py", ".script"], ans: 0 },
+      { q: "Which property is used to change background color in CSS?", options: ["color", "bgcolor", "background-color", "background-image"], ans: 2 },
+      { q: "Which function rounds a number down in JS?", options: ["Math.ceil()", "Math.floor()", "Math.round()", "Math.random()"], ans: 1 },
+      { q: "Which HTML element is used for line breaks?", options: ["<break>", "<lb>", "<br>", "<newline>"], ans: 2 },
+      { q: "Which CSS property controls the text size?", options: ["font-size", "text-size", "text-style", "font-style"], ans: 0 },
+      { q: "Which HTML attribute specifies an alternate text for an image?", options: ["title", "alt", "src", "href"], ans: 1 },
+      { q: "Which keyword declares a constant in JavaScript?", options: ["let", "var", "const", "static"], ans: 2 },
+    ];
+
+    let current = 0;
+    let score = 0;
+    let timeLeft = 300; // 5 minutes
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const timeEl = document.getElementById("time");
+
+    function loadQuestion() {
+      const qData = quizData[current];
+      questionEl.textContent = `${current + 1}. ${qData.q}`;
+      optionsEl.innerHTML = "";
+      qData.options.forEach((opt, i) => {
+        const li = document.createElement("li");
+        li.textContent = opt;
+        li.onclick = () => selectAnswer(i);
+        optionsEl.appendChild(li);
+      });
+    }
+
+    function selectAnswer(index) {
+      const correct = quizData[current].ans;
+      if (index === correct) score++;
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    document.getElementById("nextBtn").onclick = nextQuestion;
+    document.getElementById("prevBtn").onclick = () => {
+      if (current > 0) {
+        current--;
+        loadQuestion();
+      }
+    };
+    document.getElementById("submitBtn").onclick = finishQuiz;
+
+    // Leave quiz button
+    document.getElementById("leaveQuizBtn").onclick = () => {
+      const confirmLeave = confirm("⚠️ Are you sure you want to leave the quiz? Your progress will be lost!");
+      if (confirmLeave) {
+        window.location.href = "index.html";
+      }
+    };
+
+    // Timer
+    const timer = setInterval(() => {
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        finishQuiz();
+      }
+    }, 1000);
+
+    function finishQuiz() {
+      localStorage.setItem("quizScore", score);
+      localStorage.setItem("timeLeft", timeLeft);
+      window.location.href = "result.html";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Quiz Mania</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ==== CONTACT PAGE STYLES ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .floating-shape:nth-child(1) {
+      width: 120px;
+      height: 120px;
+      top: 10%;
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .floating-shape:nth-child(2) {
+      width: 220px;
+      height: 220px;
+      bottom: 15%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .contact-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      letter-spacing: 1px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 25px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 1em;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    textarea {
+      border-radius: 15px;
+      text-align: left;
+      resize: none;
+      height: 100px;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(1.03);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      color: white;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: linear-gradient(45deg, #0072ff, #00c6ff);
+      box-shadow: 0 0 20px #00c6ff;
+    }
+
+    .socials {
+      margin-top: 20px;
+      font-size: 1.3em;
+    }
+
+    .socials a {
+      color: #ffd166;
+      margin: 0 10px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .socials a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #ffd166;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="floating-shape"></div>
+  <div class="floating-shape"></div>
+
+  <div class="contact-container">
+    <h2>Contact Us 💬</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="socials">
+      <p>Or connect with us:</p>
+      <a href="#"><i>🌐</i></a>
+      <a href="#"><i>📘</i></a>
+      <a href="#"><i>🐦</i></a>
+      <a href="#"><i>📸</i></a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Thank you for reaching out! We’ll get back to you soon 💌");
+    });
+  </script>
+</body>
+</html>
+
